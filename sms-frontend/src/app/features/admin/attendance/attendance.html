@@ -1,0 +1,393 @@
+
+<div class="attendance-container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+
+    <div>
+      <h2>Attendance Management</h2>
+      <p>Manage and monitor student attendance records.</p>
+    </div>
+
+    <div class="header-actions">
+
+      <!-- Mark Attendance Button -->
+      <button
+        class="btn-primary"
+        type="button"
+        (click)="openCreateForm()">
+        + Mark Attendance
+      </button>
+
+      <!-- Go To Dashboard Button -->
+      <button
+        class="btn-dashboard"
+        type="button"
+        (click)="goToDashboard()">
+        ← Go to Dashboard
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Messages -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Attendance Form -->
+  <div class="form-card" *ngIf="isFormVisible">
+
+    <div class="card-header">
+      <h3>
+        {{ editingAttendanceId ? 'Update Attendance' : 'Mark Attendance' }}
+      </h3>
+
+      <button
+        class="btn-close"
+        type="button"
+        (click)="closeForm()">
+        &times;
+      </button>
+    </div>
+
+    <form (ngSubmit)="saveAttendance()" #attendanceForm="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="studentId">Select Student *</label>
+
+          <select
+            id="studentId"
+            name="studentId"
+            [(ngModel)]="formData.studentId"
+            required
+            #studentId="ngModel">
+
+            <option [ngValue]="0" disabled>Select Student</option>
+
+            <option
+              *ngFor="let student of students"
+              [ngValue]="student.id">
+              {{ student.studentName }} ({{ student.admissionNumber }})
+            </option>
+
+          </select>
+
+          <small
+            class="validation-error"
+            *ngIf="studentId.invalid && studentId.touched">
+            Please select a student.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="attendanceDate">Attendance Date *</label>
+
+          <input
+            type="date"
+            id="attendanceDate"
+            name="attendanceDate"
+            [(ngModel)]="formData.attendanceDate"
+            required
+            #attendanceDate="ngModel">
+
+          <small
+            class="validation-error"
+            *ngIf="attendanceDate.invalid && attendanceDate.touched">
+            Please select attendance date.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Attendance Status *</label>
+
+          <select
+            id="status"
+            name="status"
+            [(ngModel)]="formData.status"
+            required>
+
+            <option value="PRESENT">Present</option>
+            <option value="ABSENT">Absent</option>
+
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="remarks">Remarks</label>
+
+          <textarea
+            id="remarks"
+            name="remarks"
+            rows="3"
+            maxlength="255"
+            placeholder="Enter remarks (optional)"
+            [(ngModel)]="formData.remarks">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="isSaving || attendanceForm.invalid">
+
+          {{ isSaving ? 'Saving...' :
+             (editingAttendanceId ? 'Update Attendance' : 'Save Attendance') }}
+
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Attendance Details -->
+  <div
+    class="details-card"
+    *ngIf="isDetailsVisible && selectedAttendance">
+
+    <div class="card-header">
+      <h3>Attendance Details</h3>
+
+      <button
+        class="btn-close"
+        type="button"
+        (click)="closeDetails()">
+        &times;
+      </button>
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <label>Attendance ID</label>
+        <p>{{ selectedAttendance.id }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Student Name</label>
+        <p>{{ selectedAttendance.studentName }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Student ID</label>
+        <p>{{ selectedAttendance.studentId }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Attendance Date</label>
+        <p>{{ selectedAttendance.attendanceDate | date:'dd MMM yyyy' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Status</label>
+
+        <span
+          class="status-badge"
+          [ngClass]="selectedAttendance.status.toLowerCase()">
+          {{ selectedAttendance.status }}
+        </span>
+      </div>
+
+      <div class="detail-item full-width">
+        <label>Remarks</label>
+        <p>{{ selectedAttendance.remarks || 'No remarks available' }}</p>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        class="btn-secondary"
+        type="button"
+        (click)="openEditForm(selectedAttendance)">
+        Edit
+      </button>
+
+      <button
+        class="btn-danger"
+        type="button"
+        (click)="deleteAttendance(selectedAttendance.id)">
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Attendance List -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <div>
+        <h3>Attendance Records</h3>
+        <p>Total Records: {{ filteredAttendance.length }}</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+
+      <div class="filter-group search-box">
+        <label>Search Student</label>
+
+        <input
+          type="text"
+          placeholder="Search by student name..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <div class="filter-group">
+        <label>Student</label>
+
+        <select [(ngModel)]="filterStudentId">
+          <option value="">All Students</option>
+
+          <option
+            *ngFor="let student of students"
+            [value]="student.id">
+            {{ student.studentName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Attendance Date</label>
+
+        <input
+          type="date"
+          [(ngModel)]="filterDate">
+      </div>
+
+      <div class="filter-group">
+        <label>Status</label>
+
+        <select [(ngModel)]="filterStatus">
+          <option value="">All Statuses</option>
+          <option value="PRESENT">Present</option>
+          <option value="ABSENT">Absent</option>
+        </select>
+      </div>
+
+      <div class="filter-group filter-button">
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="resetFilters()">
+          Reset Filters
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-message" *ngIf="isLoading">
+      Loading attendance records...
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive" *ngIf="!isLoading">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>STUDENT NAME</th>
+            <th>ATTENDANCE DATE</th>
+            <th>STATUS</th>
+            <th>REMARKS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let attendance of filteredAttendance">
+
+            <td>{{ attendance.id }}</td>
+
+            <td class="student-name">
+              {{ attendance.studentName }}
+            </td>
+
+            <td>
+              {{ attendance.attendanceDate | date:'dd MMM yyyy' }}
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="attendance.status.toLowerCase()">
+                {{ attendance.status }}
+              </span>
+            </td>
+
+            <td>
+              {{ attendance.remarks || '-' }}
+            </td>
+
+            <td class="action-buttons">
+
+              <button
+                type="button"
+                class="btn-view"
+                (click)="viewAttendance(attendance)"
+                title="View Attendance">
+                View
+              </button>
+
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="openEditForm(attendance)"
+                title="Edit Attendance">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="deleteAttendance(attendance.id)"
+                title="Delete Attendance">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredAttendance.length === 0">
+            <td colspan="6" class="empty-message">
+              No attendance records found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

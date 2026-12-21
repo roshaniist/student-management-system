@@ -1,0 +1,309 @@
+
+<div class="parents-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>Parents Management</h1>
+      <p>Manage parent accounts and information</p>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-primary" (click)="openCreateForm()">
+        + Add Parent
+      </button>
+
+      <a routerLink="/admin/dashboard" class="btn-dashboard">
+        ← Go to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-message" *ngIf="loading">
+    Loading parents...
+  </div>
+
+  <!-- PARENT LIST -->
+  <div class="content-card" *ngIf="!loading && !showForm && !showDetails">
+
+    <div class="card-header">
+      <h2>All Parents</h2>
+      <span>Total Parents: {{ parents.length }}</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>PARENT NAME</th>
+            <th>EMAIL</th>
+            <th>OCCUPATION</th>
+            <th>ALTERNATE PHONE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let parent of parents">
+
+            <td>{{ parent.id }}</td>
+
+            <td>{{ parent.parentName }}</td>
+
+            <td>{{ parent.email }}</td>
+
+            <td>{{ parent.occupation || '-' }}</td>
+
+            <td>{{ parent.alternatePhoneNumber || '-' }}</td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="parent.active ? 'active' : 'inactive'">
+                {{ parent.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td class="action-buttons">
+
+              <button
+                class="btn-view"
+                (click)="viewParent(parent)">
+                View
+              </button>
+
+              <button
+                class="btn-edit"
+                (click)="openEditForm(parent)">
+                Edit
+              </button>
+
+              <button
+                *ngIf="parent.active"
+                class="btn-deactivate"
+                (click)="deactivateParent(parent)">
+                Deactivate
+              </button>
+
+              <button
+                *ngIf="!parent.active"
+                class="btn-activate"
+                (click)="activateParent(parent)">
+                Activate
+              </button>
+
+            </td>
+          </tr>
+
+          <tr *ngIf="parents.length === 0">
+            <td colspan="7" class="empty-message">
+              No parents found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ADD / EDIT PARENT FORM -->
+  <div class="content-card form-card" *ngIf="showForm">
+
+    <div class="card-header">
+      <h2>{{ isEditMode ? 'Edit Parent' : 'Add New Parent' }}</h2>
+    </div>
+
+    <form
+      #parentNgForm="ngForm"
+      (ngSubmit)="isEditMode ? updateParent() : createParent()">
+
+      <!-- ACCOUNT INFORMATION -->
+      <h3>Account Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group" *ngIf="!isEditMode">
+          <label>Full Name</label>
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="fullName"
+            placeholder="Enter parent name"
+            required
+            maxlength="100">
+        </div>
+
+        <div class="form-group" *ngIf="!isEditMode">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter email address"
+            required
+            email>
+        </div>
+
+        <div class="form-group" *ngIf="!isEditMode">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter password"
+            required
+            minlength="8">
+        </div>
+
+        <div class="form-group" *ngIf="isEditMode">
+          <label>Parent Name</label>
+          <input
+            type="text"
+            [value]="selectedParent?.parentName"
+            disabled>
+        </div>
+
+        <div class="form-group" *ngIf="isEditMode">
+          <label>Email Address</label>
+          <input
+            type="email"
+            [value]="selectedParent?.email"
+            disabled>
+        </div>
+
+      </div>
+
+      <!-- PARENT INFORMATION -->
+      <h3>Parent Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Occupation</label>
+          <input
+            type="text"
+            name="occupation"
+            [(ngModel)]="parentForm.occupation"
+            placeholder="Enter occupation"
+            maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label>Alternate Phone Number</label>
+          <input
+            type="text"
+            name="alternatePhoneNumber"
+            [(ngModel)]="parentForm.alternatePhoneNumber"
+            placeholder="Enter alternate phone number"
+            maxlength="20">
+        </div>
+
+      </div>
+
+      <!-- FORM ACTIONS -->
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="saving || parentNgForm.invalid">
+
+          {{ saving ? 'Saving...' : (isEditMode ? 'Update Parent' : 'Create Parent') }}
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-cancel"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- PARENT DETAILS -->
+  <div class="content-card details-card" *ngIf="showDetails && selectedParent">
+
+    <div class="card-header">
+      <h2>Parent Details</h2>
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <label>Parent ID</label>
+        <p>{{ selectedParent.id }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Parent Name</label>
+        <p>{{ selectedParent.parentName }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Email Address</label>
+        <p>{{ selectedParent.email }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>User ID</label>
+        <p>{{ selectedParent.userId }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Occupation</label>
+        <p>{{ selectedParent.occupation || '-' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Alternate Phone Number</label>
+        <p>{{ selectedParent.alternatePhoneNumber || '-' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Status</label>
+        <p>
+          <span
+            class="status-badge"
+            [ngClass]="selectedParent.active ? 'active' : 'inactive'">
+            {{ selectedParent.active ? 'Active' : 'Inactive' }}
+          </span>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="btn-edit"
+        (click)="openEditForm(selectedParent)">
+        Edit Parent
+      </button>
+
+      <button
+        class="btn-cancel"
+        (click)="closeDetails()">
+        Back to Parents
+      </button>
+    </div>
+
+  </div>
+
+</div>

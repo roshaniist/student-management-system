@@ -1,0 +1,280 @@
+
+<div class="students-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>Students Management</h2>
+      <p>Manage all registered students in the system.</p>
+    </div>
+
+    <!-- Go to Dashboard -->
+    <button
+      type="button"
+      class="dashboard-btn"
+      (click)="goToDashboard()">
+      ← Go to Dashboard
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  <div class="message success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div class="message error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div class="message loading-message" *ngIf="loading">
+    Loading students...
+  </div>
+
+  <!-- Students Content -->
+  <ng-container *ngIf="!loading">
+
+    <!-- Total Students -->
+    <div class="summary-card">
+      <span>Total Students</span>
+      <h2>{{ students.length }}</h2>
+    </div>
+
+    <!-- Students Table -->
+    <div class="table-card">
+
+      <div class="table-header">
+        <h3>All Students</h3>
+        <span>{{ students.length }} students found</span>
+      </div>
+
+      <div class="table-responsive">
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ADMISSION NUMBER</th>
+              <th>STUDENT NAME</th>
+              <th>CLASS</th>
+              <th>SECTION</th>
+              <th>PARENT NAME</th>
+              <th>ACADEMIC YEAR</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let student of students">
+
+              <td>{{ student.id }}</td>
+
+              <td>{{ student.admissionNumber }}</td>
+
+              <td class="student-name">
+                {{ student.studentName }}
+              </td>
+
+              <td>{{ student.className }}</td>
+
+              <td>{{ student.section }}</td>
+
+              <td>{{ student.parentName }}</td>
+
+              <td>{{ student.academicYear }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class.active]="student.active"
+                  [class.inactive]="!student.active">
+
+                  {{ student.active ? 'Active' : 'Inactive' }}
+
+                </span>
+              </td>
+
+              <!-- Actions -->
+              <td class="action-buttons">
+
+                <button
+                  type="button"
+                  class="view-btn"
+                  (click)="viewStudent(student.id)">
+                  View
+                </button>
+
+                <button
+                  type="button"
+                  class="edit-btn"
+                  [disabled]="!student.active"
+                  (click)="editStudentDetails(student.id)">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-btn"
+                  [disabled]="!student.active"
+                  (click)="deactivateStudent(student.id)">
+                  Deactivate
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="students.length === 0">
+              <td colspan="9" class="empty-message">
+                No students found.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+  </ng-container>
+
+  <!-- View Student Details -->
+  <div class="table-card details-card" *ngIf="showView && selectedStudent">
+
+    <div class="table-header">
+      <h3>Student Details</h3>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeDetails()">
+        Close
+      </button>
+    </div>
+
+    <div class="student-details">
+
+      <p><strong>Student ID:</strong> {{ selectedStudent.id }}</p>
+
+      <p><strong>Student Name:</strong> {{ selectedStudent.studentName }}</p>
+
+      <p><strong>Admission Number:</strong> {{ selectedStudent.admissionNumber }}</p>
+
+      <p><strong>Date of Birth:</strong> {{ selectedStudent.dateOfBirth }}</p>
+
+      <p><strong>Parent Name:</strong> {{ selectedStudent.parentName }}</p>
+
+      <p><strong>Class:</strong> {{ selectedStudent.className }}</p>
+
+      <p><strong>Section:</strong> {{ selectedStudent.section }}</p>
+
+      <p><strong>Academic Year:</strong> {{ selectedStudent.academicYear }}</p>
+
+      <p>
+        <strong>Status:</strong>
+        {{ selectedStudent.active ? 'Active' : 'Inactive' }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Edit Student Form -->
+  <div class="table-card details-card" *ngIf="showEdit && selectedStudent">
+
+    <div class="table-header">
+      <h3>Edit Student</h3>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeDetails()">
+        Close
+      </button>
+    </div>
+
+    <form (ngSubmit)="updateStudent()">
+
+      <div class="student-form">
+
+        <div class="form-group">
+          <label>Admission Number</label>
+
+          <input
+            type="text"
+            name="admissionNumber"
+            [(ngModel)]="editStudent.admissionNumber"
+            required
+            maxlength="30">
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+
+          <input
+            type="date"
+            name="dateOfBirth"
+            [(ngModel)]="editStudent.dateOfBirth"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>User ID</label>
+
+          <input
+            type="number"
+            name="userId"
+            [(ngModel)]="editStudent.userId"
+            required
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label>Parent ID</label>
+
+          <input
+            type="number"
+            name="parentId"
+            [(ngModel)]="editStudent.parentId"
+            required
+            min="1">
+        </div>
+
+        <div class="form-group">
+          <label>Classroom ID</label>
+
+          <input
+            type="number"
+            name="classRoomId"
+            [(ngModel)]="editStudent.classRoomId"
+            required
+            min="1">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="save-btn">
+          Save Changes
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeDetails()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

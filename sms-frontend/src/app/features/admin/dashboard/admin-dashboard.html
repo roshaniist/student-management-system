@@ -1,0 +1,1629 @@
+
+<div class="admin-layout">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <h2>🎓 SMS</h2>
+      <p>Student Management System</p>
+    </div>
+
+    <div class="sidebar-heading">MAIN MENU</div>
+
+    <!-- ==================== ADMIN MENU ==================== -->
+    @if (userRole === 'ADMIN') {
+      <nav class="sidebar-menu">
+
+        <a class="menu-item" routerLink="/admin/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <span>📊</span> Dashboard
+        </a>
+
+        <a class="menu-item" routerLink="/admin/users" routerLinkActive="active">
+          <span>👥</span> Users
+        </a>
+
+        <a class="menu-item" routerLink="/admin/students" routerLinkActive="active">
+          <span>🎓</span> Student
+        </a>
+
+        <a class="menu-item" routerLink="/admin/reports" routerLinkActive="active">
+          <span>📊</span> Reports
+        </a>
+
+        <a class="menu-item" routerLink="/admin/teachers" routerLinkActive="active">
+          <span>👨‍🏫</span> Teachers
+        </a>
+
+        <a class="menu-item" routerLink="/admin/parents" routerLinkActive="active">
+          <span>👨‍👩‍👧</span> Parents
+        </a>
+
+        <a class="menu-item" routerLink="/admin/classrooms" routerLinkActive="active">
+          <span>🏫</span> Classrooms
+        </a>
+
+        <a class="menu-item" routerLink="/admin/attendance" routerLinkActive="active">
+          <span>📅</span> Attendance
+        </a>
+
+        <a class="menu-item" routerLink="/admin/leaves" routerLinkActive="active">
+          <span>📋</span> Leave Management
+        </a>
+
+      </nav>
+    }
+
+    <!-- ==================== PARENT MENU ==================== -->
+    @if (userRole === 'PARENT') {
+      <nav class="sidebar-menu">
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'dashboard'"
+                (click)="showSection('dashboard')">
+          <span>📊</span> Dashboard
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'profile'"
+                (click)="showSection('profile')">
+          <span>👤</span> My Profile
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'children'"
+                (click)="showSection('children')">
+          <span>🎓</span> My Children
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'reports'"
+                (click)="showSection('reports')">
+          <span>📚</span> Academic Reports
+        </button>
+
+      </nav>
+    }
+
+    <!-- ==================== STUDENT MENU ==================== -->
+    @if (userRole === 'STUDENT') {
+      <nav class="sidebar-menu">
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'dashboard'"
+                (click)="showStudentSection('dashboard')">
+          <span>📊</span> Dashboard
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'profile'"
+                (click)="showStudentSection('profile')">
+          <span>👤</span> My Profile
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'classroom'"
+                (click)="showStudentSection('classroom')">
+          <span>🏫</span> My Classroom
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'attendance'"
+                (click)="showStudentSection('attendance')">
+          <span>📅</span> My Attendance
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'reports'"
+                (click)="showStudentSection('reports')">
+          <span>📚</span> My Reports
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'apply-leave'"
+                (click)="showStudentSection('apply-leave')">
+          <span>📝</span> Apply for Leave
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'leave-status'"
+                (click)="showStudentSection('leave-status')">
+          <span>📋</span> Leave Status
+        </button>
+
+      </nav>
+    }
+
+    <!-- ==================== TEACHER MENU ==================== -->
+    @if (userRole === 'TEACHER') {
+      <nav class="sidebar-menu">
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'dashboard'"
+                (click)="showTeacherSection('dashboard')">
+          <span>📊</span> Dashboard
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'profile'"
+                (click)="showTeacherSection('profile')">
+          <span>👤</span> My Profile
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'classrooms'"
+                (click)="showTeacherSection('classrooms')">
+          <span>🏫</span> Assigned Classrooms
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'students'"
+                (click)="showTeacherSection('students')">
+          <span>🎓</span> Student Management
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'attendance'"
+                (click)="showTeacherSection('attendance')">
+          <span>📅</span> Attendance Management
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'leaves'"
+                (click)="showTeacherSection('leaves')">
+          <span>📋</span> Leave Approval
+        </button>
+
+        <button type="button" class="menu-item"
+                [class.active]="activeSection === 'reports'"
+                (click)="showTeacherSection('reports')">
+          <span>📚</span> Reports Management
+        </button>
+
+      </nav>
+    }
+
+    <!-- ==================== USER PROFILE ==================== -->
+    <div class="sidebar-profile">
+
+      <div class="profile-avatar">
+        {{ userInitial }}
+        <span class="online-indicator"></span>
+      </div>
+
+      <div class="profile-details">
+        <strong>{{ userName }}</strong>
+        <small>{{ roleLabel }}</small>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-content">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="top-header">
+
+      <div>
+        <h1>Welcome, {{ userName }}!</h1>
+
+        @if (userRole === 'ADMIN') {
+          <p>Here is the overview of your school.</p>
+        }
+
+        @if (userRole === 'PARENT') {
+          <p>View your profile and your children's academic information.</p>
+        }
+
+        @if (userRole === 'STUDENT') {
+          <p>View your profile, classroom, attendance and academic information.</p>
+        }
+
+        @if (userRole === 'TEACHER') {
+          <p>Manage your classrooms, students, attendance and academic activities.</p>
+        }
+      </div>
+
+      <details class="admin-dropdown">
+        <summary>
+          <span class="admin-avatar">{{ userInitial }}</span>
+
+          <span>
+            <strong>{{ userName }}</strong>
+            <small>{{ roleLabel }}</small>
+          </span>
+
+          <span class="dropdown-arrow">⌄</span>
+        </summary>
+
+        <div class="dropdown-menu">
+          <button type="button" (click)="logout()">Logout</button>
+        </div>
+      </details>
+
+    </header>
+
+    <!-- ==================== DASHBOARD CONTENT ==================== -->
+    <section class="dashboard-content">
+
+      <!-- ================================================== -->
+      <!--                    ADMIN DASHBOARD                 -->
+      <!-- ================================================== -->
+      @if (userRole === 'ADMIN') {
+
+        @if (loading) {
+          <p class="loading-message">Loading dashboard data...</p>
+        }
+
+        @if (errorMessage) {
+          <p class="error-message">{{ errorMessage }}</p>
+        }
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <h2>{{ loading ? '...' : (dashboardSummary?.totalStudents ?? '--') }}</h2>
+            <p>Total Students</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>{{ loading ? '...' : (dashboardSummary?.totalTeachers ?? '--') }}</h2>
+            <p>Total Teachers</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>{{ loading ? '...' : (dashboardSummary?.totalParents ?? '--') }}</h2>
+            <p>Total Parents</p>
+          </div>
+
+          <div class="stat-card">
+            <h2>{{ loading ? '...' : (dashboardSummary?.totalClassRooms ?? '--') }}</h2>
+            <p>Total Classrooms</p>
+          </div>
+
+        </div>
+
+        <div class="overview-grid">
+
+          <div class="dashboard-card">
+            <h3>Students Overview</h3>
+
+            @if (studentsLoading) {
+              <p class="loading-message">Loading student statistics...</p>
+            }
+
+            @if (studentsErrorMessage) {
+              <p class="error-message">{{ studentsErrorMessage }}</p>
+            }
+
+            @if (!studentsLoading && !studentsErrorMessage) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Total Students</span>
+                  <strong>{{ totalStudents }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Active Students</span>
+                  <strong class="active-count">{{ activeStudents }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Inactive Students</span>
+                  <strong class="inactive-count">{{ inactiveStudents }}</strong>
+                </div>
+
+              </div>
+            }
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Leave Requests</h3>
+
+            @if (leavesLoading) {
+              <p class="loading-message">Loading leave request statistics...</p>
+            }
+
+            @if (leavesErrorMessage) {
+              <p class="error-message">{{ leavesErrorMessage }}</p>
+            }
+
+            @if (!leavesLoading && !leavesErrorMessage) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Total Leave Requests</span>
+                  <strong>{{ totalLeaveRequests }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Pending Requests</span>
+                  <strong class="inactive-count">{{ pendingLeaves }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Approved Requests</span>
+                  <strong class="active-count">{{ approvedLeaves }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Rejected Requests</span>
+                  <strong class="inactive-count">{{ rejectedLeaves }}</strong>
+                </div>
+
+              </div>
+            }
+          </div>
+
+        </div>
+
+        <div class="dashboard-card recent-activity">
+          <h3>Recent Activity</h3>
+
+          @if (leavesLoading) {
+            <p class="loading-message">Loading recent activities...</p>
+          }
+
+          @if (leavesErrorMessage) {
+            <p class="error-message">Unable to load recent activities.</p>
+          }
+
+          @if (!leavesLoading && !leavesErrorMessage) {
+            @if (recentActivities.length > 0) {
+
+              <div class="activity-list">
+                @for (activity of recentActivities; track activity.id) {
+
+                  <div class="activity-item">
+                    <div class="activity-details">
+                      <strong>{{ activity.studentName }}</strong>
+                      <p>Requested {{ activity.leaveType }} leave</p>
+                      <small>{{ activity.actionDate }}</small>
+                    </div>
+
+                    <span class="activity-status"
+                          [class.pending-status]="activity.status === 'PENDING'"
+                          [class.approved-status]="activity.status === 'APPROVED'"
+                          [class.rejected-status]="activity.status === 'REJECTED'">
+                      {{ activity.status }}
+                    </span>
+                  </div>
+
+                }
+              </div>
+
+            } @else {
+              <p class="empty-message">No recent leave activities available.</p>
+            }
+          }
+        </div>
+
+      }
+
+      <!-- ================================================== -->
+      <!--                    PARENT DASHBOARD                -->
+      <!-- ================================================== -->
+      @if (userRole === 'PARENT') {
+
+        @if (activeSection === 'dashboard') {
+          <div class="dashboard-card">
+            <h3>Parent Dashboard</h3>
+
+            <p>
+              Welcome, {{ userName }}!
+              Use the menu to view your profile, children
+              and their academic reports.
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h2>{{ childrenLoading ? '...' : children.length }}</h2>
+                <p>My Children</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (activeSection === 'profile') {
+          <div class="dashboard-card" id="parent-profile">
+            <h3>My Profile</h3>
+
+            @if (parentLoading) {
+              <p class="loading-message">Loading your profile...</p>
+            }
+
+            @if (parentErrorMessage) {
+              <p class="error-message">{{ parentErrorMessage }}</p>
+            }
+
+            @if (parentProfile) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Parent Name</span>
+                  <strong>{{ parentProfile.parentName }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Email</span>
+                  <strong>{{ parentProfile.email }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Occupation</span>
+                  <strong>{{ parentProfile.occupation || 'Not provided' }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Alternate Phone</span>
+                  <strong>{{ parentProfile.alternatePhoneNumber || 'Not provided' }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Account Status</span>
+                  <strong [class.active-count]="parentProfile.active"
+                          [class.inactive-count]="!parentProfile.active">
+                    {{ parentProfile.active ? 'Active' : 'Inactive' }}
+                  </strong>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        @if (activeSection === 'children') {
+
+          <div class="dashboard-card" id="children-section">
+            <h3>My Children</h3>
+
+            @if (childrenLoading) {
+              <p class="loading-message">Loading children information...</p>
+            }
+
+            @if (childrenErrorMessage) {
+              <p class="error-message">{{ childrenErrorMessage }}</p>
+            }
+
+            @if (!childrenLoading && !childrenErrorMessage) {
+              @if (children.length > 0) {
+
+                <div class="student-statistics">
+                  @for (child of children; track child.id) {
+
+                    <div class="student-stat-item">
+                      <div>
+                        <strong>{{ child.studentName }}</strong>
+                        <p>Admission No: {{ child.admissionNumber }}</p>
+                        <p>Class {{ child.className }} - {{ child.section }}</p>
+                        <p>Academic Year: {{ child.academicYear }}</p>
+
+                        <strong [class.active-count]="child.active"
+                                [class.inactive-count]="!child.active">
+                          {{ child.active ? 'Active' : 'Inactive' }}
+                        </strong>
+                      </div>
+
+                      <button type="button" (click)="selectChild(child)">
+                        View Details
+                      </button>
+                    </div>
+
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">No children are linked to your account.</p>
+              }
+            }
+          </div>
+
+          @if (selectedChild) {
+            <div class="dashboard-card">
+              <h3>Child Profile</h3>
+
+              @if (childProfileLoading) {
+                <p class="loading-message">Loading child profile...</p>
+              }
+
+              @if (parentDataError) {
+                <p class="error-message">{{ parentDataError }}</p>
+              }
+
+              @if (childProfile) {
+                <div class="student-statistics">
+
+                  <div class="student-stat-item">
+                    <span>Student Name</span>
+                    <strong>{{ childProfile.studentName }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Admission Number</span>
+                    <strong>{{ childProfile.admissionNumber }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Date of Birth</span>
+                    <strong>{{ childProfile.dateOfBirth }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Class</span>
+                    <strong>{{ childProfile.className }} - {{ childProfile.section }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Academic Year</span>
+                    <strong>{{ childProfile.academicYear }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Student Status</span>
+                    <strong [class.active-count]="childProfile.active"
+                            [class.inactive-count]="!childProfile.active">
+                      {{ childProfile.active ? 'Active' : 'Inactive' }}
+                    </strong>
+                  </div>
+
+                </div>
+              }
+            </div>
+          }
+        }
+
+        @if (activeSection === 'reports') {
+          <div class="dashboard-card" id="child-reports">
+            <h3>Academic Reports</h3>
+
+            @if (children.length > 1) {
+              <div class="student-statistics">
+                <span>Select Child</span>
+
+                @for (child of children; track child.id) {
+                  <button type="button"
+                          class="menu-item"
+                          [class.active]="selectedChild?.id === child.id"
+                          (click)="selectChild(child); loadChildReports(child.id)">
+                    {{ child.studentName }}
+                  </button>
+                }
+              </div>
+            }
+
+            @if (childrenLoading) {
+              <p class="loading-message">Loading children information...</p>
+            }
+
+            @if (!childrenLoading && children.length === 0) {
+              <p class="empty-message">No children are linked to your account.</p>
+            }
+
+            @if (selectedChild) {
+              <h3>Reports - {{ selectedChild.studentName }}</h3>
+
+              @if (childReportsLoading) {
+                <p class="loading-message">Loading academic reports...</p>
+              }
+
+              @if (childReportsError) {
+                <p class="error-message">{{ childReportsError }}</p>
+              }
+
+              @if (!childReportsLoading && !childReportsError) {
+                @if (childReports.length > 0) {
+
+                  <div class="activity-list">
+                    @for (report of childReports; track report.id) {
+                      <div class="activity-item">
+                        <div class="activity-details">
+                          <strong>{{ report.examName }}</strong>
+                          <p>Academic Year: {{ report.academicYear }}</p>
+                          <p>Marks: {{ report.obtainedMarks }} / {{ report.totalMarks }}</p>
+                          <p>Grade: {{ report.grade }}</p>
+                          <small>{{ report.remarks }}</small>
+                        </div>
+                      </div>
+                    }
+                  </div>
+
+                } @else {
+                  <p class="empty-message">
+                    No academic reports available for this child.
+                  </p>
+                }
+              }
+            }
+          </div>
+        }
+
+      }
+
+      <!-- ================================================== -->
+      <!--                   STUDENT DASHBOARD                -->
+      <!-- ================================================== -->
+      @if (userRole === 'STUDENT') {
+
+        @if (activeSection === 'dashboard') {
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <h2>{{ studentProfileLoading ? '...' : (studentProfile?.className || '--') }}</h2>
+              <p>My Class</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ studentAttendanceLoading ? '...' : studentAttendance.length }}</h2>
+              <p>Attendance Records</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ studentReportsLoading ? '...' : studentReports.length }}</h2>
+              <p>Academic Reports</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ studentLeavesLoading ? '...' : studentLeaves.length }}</h2>
+              <p>Leave Applications</p>
+            </div>
+
+          </div>
+
+          <div class="overview-grid">
+
+            <div class="dashboard-card">
+              <h3>My Profile</h3>
+
+              @if (studentProfileLoading) {
+                <p class="loading-message">Loading profile...</p>
+              }
+
+              @if (studentProfileError) {
+                <p class="error-message">{{ studentProfileError }}</p>
+              }
+
+              @if (studentProfile) {
+                <div class="student-statistics">
+
+                  <div class="student-stat-item">
+                    <span>Student Name</span>
+                    <strong>{{ studentProfile.studentName }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Admission Number</span>
+                    <strong>{{ studentProfile.admissionNumber }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Parent Name</span>
+                    <strong>{{ studentProfile.parentName }}</strong>
+                  </div>
+
+                </div>
+              }
+            </div>
+
+            <div class="dashboard-card">
+              <h3>My Classroom</h3>
+
+              @if (studentClassRoomLoading) {
+                <p class="loading-message">Loading classroom...</p>
+              }
+
+              @if (studentClassRoomError) {
+                <p class="error-message">{{ studentClassRoomError }}</p>
+              }
+
+              @if (studentClassRoom) {
+                <div class="student-statistics">
+
+                  <div class="student-stat-item">
+                    <span>Class</span>
+                    <strong>{{ studentClassRoom.className }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Section</span>
+                    <strong>{{ studentClassRoom.section }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Academic Year</span>
+                    <strong>{{ studentClassRoom.academicYear }}</strong>
+                  </div>
+
+                </div>
+              }
+            </div>
+
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Recent Attendance</h3>
+
+            @if (studentAttendanceLoading) {
+              <p class="loading-message">Loading attendance...</p>
+            }
+
+            @if (studentAttendanceError) {
+              <p class="error-message">{{ studentAttendanceError }}</p>
+            }
+
+            @if (!studentAttendanceLoading && !studentAttendanceError) {
+              @if (studentAttendance.length > 0) {
+
+                <div class="activity-list">
+                  @for (attendance of studentAttendance.slice(0, 5); track attendance.id) {
+                    <div class="activity-item">
+                      <div class="activity-details">
+                        <strong>{{ attendance.attendanceDate }}</strong>
+                        <p>{{ attendance.remarks || 'No remarks' }}</p>
+                      </div>
+
+                      <span class="activity-status"
+                            [class.approved-status]="attendance.status === 'PRESENT'"
+                            [class.rejected-status]="attendance.status === 'ABSENT'">
+                        {{ attendance.status }}
+                      </span>
+                    </div>
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">No attendance records available.</p>
+              }
+            }
+          </div>
+        }
+
+        @if (activeSection === 'profile') {
+          <div class="dashboard-card">
+            <h3>My Profile</h3>
+
+            @if (studentProfileLoading) {
+              <p class="loading-message">Loading student profile...</p>
+            }
+
+            @if (studentProfileError) {
+              <p class="error-message">{{ studentProfileError }}</p>
+            }
+
+            @if (studentProfile) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Student Name</span>
+                  <strong>{{ studentProfile.studentName }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Admission Number</span>
+                  <strong>{{ studentProfile.admissionNumber }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Date of Birth</span>
+                  <strong>{{ studentProfile.dateOfBirth }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Parent Name</span>
+                  <strong>{{ studentProfile.parentName }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Class</span>
+                  <strong>{{ studentProfile.className }} - {{ studentProfile.section }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Academic Year</span>
+                  <strong>{{ studentProfile.academicYear }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Admission Status</span>
+                  <strong [class.active-count]="studentProfile.active"
+                          [class.inactive-count]="!studentProfile.active">
+                    {{ studentProfile.active ? 'Active' : 'Inactive' }}
+                  </strong>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        @if (activeSection === 'classroom') {
+          <div class="dashboard-card">
+            <h3>My Classroom</h3>
+
+            @if (studentClassRoomLoading) {
+              <p class="loading-message">Loading classroom information...</p>
+            }
+
+            @if (studentClassRoomError) {
+              <p class="error-message">{{ studentClassRoomError }}</p>
+            }
+
+            @if (studentClassRoom) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Class Name</span>
+                  <strong>{{ studentClassRoom.className }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Section</span>
+                  <strong>{{ studentClassRoom.section }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Academic Year</span>
+                  <strong>{{ studentClassRoom.academicYear }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Class Capacity</span>
+                  <strong>{{ studentClassRoom.capacity }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Classroom Status</span>
+                  <strong [class.active-count]="studentClassRoom.active"
+                          [class.inactive-count]="!studentClassRoom.active">
+                    {{ studentClassRoom.active ? 'Active' : 'Inactive' }}
+                  </strong>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        @if (activeSection === 'attendance') {
+          <div class="dashboard-card">
+            <h3>My Attendance</h3>
+
+            @if (studentAttendanceLoading) {
+              <p class="loading-message">Loading attendance records...</p>
+            }
+
+            @if (studentAttendanceError) {
+              <p class="error-message">{{ studentAttendanceError }}</p>
+            }
+
+            @if (!studentAttendanceLoading && !studentAttendanceError) {
+              @if (studentAttendance.length > 0) {
+
+                <div class="student-statistics">
+
+                  <div class="student-stat-item">
+                    <span>Total Records</span>
+                    <strong>{{ studentAttendance.length }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Present</span>
+                    <strong class="active-count">{{ presentAttendanceCount }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Absent</span>
+                    <strong class="inactive-count">{{ absentAttendanceCount }}</strong>
+                  </div>
+
+                </div>
+
+                <div class="activity-list">
+                  @for (attendance of studentAttendance; track attendance.id) {
+                    <div class="activity-item">
+                      <div class="activity-details">
+                        <strong>{{ attendance.attendanceDate }}</strong>
+                        <p>{{ attendance.remarks || 'No remarks' }}</p>
+                      </div>
+
+                      <span class="activity-status"
+                            [class.approved-status]="attendance.status === 'PRESENT'"
+                            [class.rejected-status]="attendance.status === 'ABSENT'">
+                        {{ attendance.status }}
+                      </span>
+                    </div>
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">No attendance records available.</p>
+              }
+            }
+          </div>
+        }
+
+        @if (activeSection === 'reports') {
+          <div class="dashboard-card">
+            <h3>My Academic Reports</h3>
+
+            @if (studentReportsLoading) {
+              <p class="loading-message">Loading academic reports...</p>
+            }
+
+            @if (studentReportsError) {
+              <p class="error-message">{{ studentReportsError }}</p>
+            }
+
+            @if (!studentReportsLoading && !studentReportsError) {
+              @if (studentReports.length > 0) {
+
+                <div class="activity-list">
+                  @for (report of studentReports; track report.id) {
+                    <div class="activity-item">
+                      <div class="activity-details">
+
+                        <strong>{{ report.examName }}</strong>
+
+                        <p>Academic Year: {{ report.academicYear }}</p>
+
+                        <p>
+                          Marks: {{ report.obtainedMarks }} /
+                          {{ report.totalMarks }}
+                        </p>
+
+                        <p>
+                          Percentage:
+                          {{
+                            report.totalMarks > 0
+                              ? ((report.obtainedMarks / report.totalMarks) * 100).toFixed(2) + '%'
+                              : 'N/A'
+                          }}
+                        </p>
+
+                        <p>Grade: {{ report.grade }}</p>
+                        <small>{{ report.remarks || 'No remarks' }}</small>
+
+                      </div>
+                    </div>
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">No academic reports available.</p>
+              }
+            }
+          </div>
+        }
+
+        @if (activeSection === 'apply-leave') {
+          <div class="dashboard-card">
+            <h3>Apply for Leave</h3>
+
+            @if (leaveSubmitMessage) {
+              <p class="success-message">{{ leaveSubmitMessage }}</p>
+            }
+
+            @if (leaveSubmitError) {
+              <p class="error-message">{{ leaveSubmitError }}</p>
+            }
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="leaveType">Leave Type</label>
+                <input id="leaveType" type="text"
+                       placeholder="Enter leave type"
+                       maxlength="50"
+                       [value]="leaveForm.leaveType"
+                       (input)="leaveForm.leaveType = $any($event.target).value">
+              </div>
+
+              <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input id="startDate" type="date"
+                       [value]="leaveForm.startDate"
+                       (input)="leaveForm.startDate = $any($event.target).value">
+              </div>
+
+              <div class="form-group">
+                <label for="endDate">End Date</label>
+                <input id="endDate" type="date"
+                       [value]="leaveForm.endDate"
+                       (input)="leaveForm.endDate = $any($event.target).value">
+              </div>
+
+              <div class="form-group">
+                <label for="leaveReason">Reason</label>
+                <textarea id="leaveReason" rows="4" maxlength="500"
+                          placeholder="Enter reason for leave"
+                          [value]="leaveForm.reason"
+                          (input)="leaveForm.reason = $any($event.target).value"></textarea>
+              </div>
+
+            </div>
+
+            <button type="button" class="submit-button"
+                    [disabled]="leaveSubmitting"
+                    (click)="applyForLeave()">
+              {{ leaveSubmitting ? 'Submitting...' : 'Submit Leave Application' }}
+            </button>
+          </div>
+        }
+
+        @if (activeSection === 'leave-status') {
+          <div class="dashboard-card">
+            <h3>My Leave History</h3>
+
+            @if (studentLeavesLoading) {
+              <p class="loading-message">Loading leave history...</p>
+            }
+
+            @if (studentLeavesError) {
+              <p class="error-message">{{ studentLeavesError }}</p>
+            }
+
+            @if (!studentLeavesLoading && !studentLeavesError) {
+              @if (studentLeaves.length > 0) {
+
+                <div class="activity-list">
+                  @for (leave of studentLeaves; track leave.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ leave.leaveType }}</strong>
+                        <p>{{ leave.reason }}</p>
+                        <p>From {{ leave.startDate }} to {{ leave.endDate }}</p>
+
+                        @if (leave.approvedByName) {
+                          <p>Action By: {{ leave.approvedByName }}</p>
+                        }
+
+                        @if (leave.actionDate) {
+                          <small>Action Date: {{ leave.actionDate }}</small>
+                        }
+
+                        @if (leave.rejectionReason) {
+                          <p>Rejection Reason: {{ leave.rejectionReason }}</p>
+                        }
+                      </div>
+
+                      <span class="activity-status"
+                            [class.pending-status]="leave.status === 'PENDING'"
+                            [class.approved-status]="leave.status === 'APPROVED'"
+                            [class.rejected-status]="leave.status === 'REJECTED'">
+                        {{ leave.status }}
+                      </span>
+
+                    </div>
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">
+                  You have not submitted any leave applications.
+                </p>
+              }
+            }
+          </div>
+        }
+
+      }
+
+      <!-- ================================================== -->
+      <!--                    TEACHER DASHBOARD               -->
+      <!-- ================================================== -->
+      @if (userRole === 'TEACHER') {
+
+        <!-- ==================== TEACHER OVERVIEW ==================== -->
+        @if (activeSection === 'dashboard') {
+
+          @if (teacherLoading) {
+            <p class="loading-message">Loading teacher dashboard...</p>
+          }
+
+          @if (teacherErrorMessage) {
+            <p class="error-message">{{ teacherErrorMessage }}</p>
+          }
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <h2>{{ teacherClassRooms.length }}</h2>
+              <p>Assigned Classrooms</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ teacherAttendance.length }}</h2>
+              <p>Attendance Records</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ teacherReports.length }}</h2>
+              <p>Academic Reports</p>
+            </div>
+
+            <div class="stat-card">
+              <h2>{{ teacherPendingLeaves.length }}</h2>
+              <p>Pending Leaves</p>
+            </div>
+
+          </div>
+
+          <div class="overview-grid">
+
+            <div class="dashboard-card">
+              <h3>My Profile</h3>
+
+              @if (teacherProfile) {
+                <div class="student-statistics">
+
+                  <div class="student-stat-item">
+                    <span>Teacher Name</span>
+                    <strong>{{ teacherProfile.teacherName }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Employee Number</span>
+                    <strong>{{ teacherProfile.employeeNumber }}</strong>
+                  </div>
+
+                  <div class="student-stat-item">
+                    <span>Email</span>
+                    <strong>{{ teacherProfile.email }}</strong>
+                  </div>
+
+                </div>
+              } @else {
+                <p class="empty-message">Teacher profile is not available.</p>
+              }
+            </div>
+
+            <div class="dashboard-card">
+              <h3>Assigned Classrooms</h3>
+
+              @if (teacherClassRooms.length > 0) {
+                <div class="activity-list">
+                  @for (classRoom of teacherClassRooms; track classRoom.id) {
+                    <div class="activity-item">
+                      <div class="activity-details">
+                        <strong>{{ classRoom.className }} - {{ classRoom.section }}</strong>
+                        <p>Academic Year: {{ classRoom.academicYear }}</p>
+                        <small>Capacity: {{ classRoom.capacity }}</small>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <p class="empty-message">No classrooms assigned.</p>
+              }
+            </div>
+
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Pending Leave Requests</h3>
+
+            @if (teacherLeavesLoading) {
+              <p class="loading-message">Loading pending leave requests...</p>
+            }
+
+            @if (teacherPendingLeaves.length > 0) {
+              <div class="activity-list">
+                @for (leave of teacherPendingLeaves; track leave.id) {
+                  <div class="activity-item">
+                    <div class="activity-details">
+                      <strong>{{ leave.studentName }}</strong>
+                      <p>{{ leave.leaveType }}: {{ leave.reason }}</p>
+                      <small>{{ leave.startDate }} to {{ leave.endDate }}</small>
+                    </div>
+                    <span class="activity-status pending-status">PENDING</span>
+                  </div>
+                }
+              </div>
+            } @else if (!teacherLeavesLoading) {
+              <p class="empty-message">No pending leave requests.</p>
+            }
+          </div>
+        }
+
+        <!-- ==================== TEACHER PROFILE ==================== -->
+        @if (activeSection === 'profile') {
+          <div class="dashboard-card">
+            <h3>My Profile</h3>
+
+            @if (teacherProfileLoading) {
+              <p class="loading-message">Loading teacher profile...</p>
+            }
+
+            @if (teacherProfileError) {
+              <p class="error-message">{{ teacherProfileError }}</p>
+            }
+
+            @if (teacherProfile) {
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Teacher Name</span>
+                  <strong>{{ teacherProfile.teacherName }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Employee Number</span>
+                  <strong>{{ teacherProfile.employeeNumber }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Email</span>
+                  <strong>{{ teacherProfile.email }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Qualification</span>
+                  <strong>{{ teacherProfile.qualification }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Specialization</span>
+                  <strong>{{ teacherProfile.specialization }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Joining Date</span>
+                  <strong>{{ teacherProfile.joiningDate }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Account Status</span>
+                  <strong [class.active-count]="teacherProfile.active"
+                          [class.inactive-count]="!teacherProfile.active">
+                    {{ teacherProfile.active ? 'Active' : 'Inactive' }}
+                  </strong>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+        <!-- ==================== ASSIGNED CLASSROOMS ==================== -->
+        @if (activeSection === 'classrooms') {
+          <div class="dashboard-card">
+            <h3>My Assigned Classrooms</h3>
+
+            @if (teacherClassRoomsLoading) {
+              <p class="loading-message">Loading assigned classrooms...</p>
+            }
+
+            @if (teacherClassRoomsError) {
+              <p class="error-message">{{ teacherClassRoomsError }}</p>
+            }
+
+            @if (!teacherClassRoomsLoading && !teacherClassRoomsError) {
+              @if (teacherClassRooms.length > 0) {
+
+                <div class="activity-list">
+                  @for (classRoom of teacherClassRooms; track classRoom.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ classRoom.className }} - {{ classRoom.section }}</strong>
+                        <p>Academic Year: {{ classRoom.academicYear }}</p>
+                        <p>Capacity: {{ classRoom.capacity }}</p>
+                      </div>
+
+                      <span class="activity-status"
+                            [class.approved-status]="classRoom.active"
+                            [class.rejected-status]="!classRoom.active">
+                        {{ classRoom.active ? 'Active' : 'Inactive' }}
+                      </span>
+
+                    </div>
+                  }
+                </div>
+
+              } @else {
+                <p class="empty-message">No classrooms have been assigned to you.</p>
+              }
+            }
+          </div>
+        }
+
+        <!-- ==================== STUDENT MANAGEMENT ==================== -->
+        @if (activeSection === 'students') {
+          <div class="dashboard-card">
+            <h3>Student Management</h3>
+
+            <div class="form-group">
+              <label for="teacherClassRoom">Select Classroom</label>
+
+              <select id="teacherClassRoom"
+                      [value]="selectedTeacherClassRoom?.id || ''"
+                      (change)="onTeacherClassRoomChange($event)">
+                <option value="">-- Select Classroom --</option>
+
+                @for (classRoom of teacherClassRooms; track classRoom.id) {
+                  <option [value]="classRoom.id">
+                    {{ classRoom.className }} - {{ classRoom.section }}
+                    ({{ classRoom.academicYear }})
+                  </option>
+                }
+              </select>
+            </div>
+
+            @if (teacherStudentsLoading) {
+              <p class="loading-message">Loading students...</p>
+            }
+
+            @if (teacherStudentsError) {
+              <p class="error-message">{{ teacherStudentsError }}</p>
+            }
+
+            @if (selectedTeacherClassRoom && !teacherStudentsLoading && !teacherStudentsError) {
+
+              @if (teacherStudents.length > 0) {
+                <div class="activity-list">
+
+                  @for (student of teacherStudents; track student.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ student.studentName }}</strong>
+                        <p>Admission Number: {{ student.admissionNumber }}</p>
+                        <p>Class: {{ student.className }} - {{ student.section }}</p>
+                      </div>
+
+                      <span class="activity-status"
+                            [class.approved-status]="student.active"
+                            [class.rejected-status]="!student.active">
+                        {{ student.active ? 'Active' : 'Inactive' }}
+                      </span>
+
+                    </div>
+                  }
+
+                </div>
+              } @else {
+                <p class="empty-message">No students found in this classroom.</p>
+              }
+
+            }
+          </div>
+        }
+
+        <!-- ==================== ATTENDANCE MANAGEMENT ==================== -->
+        @if (activeSection === 'attendance') {
+          <div class="dashboard-card">
+            <h3>Attendance Management</h3>
+
+            @if (teacherAttendanceLoading) {
+              <p class="loading-message">Loading attendance records...</p>
+            }
+
+            @if (teacherAttendanceError) {
+              <p class="error-message">{{ teacherAttendanceError }}</p>
+            }
+
+            @if (!teacherAttendanceLoading && !teacherAttendanceError) {
+
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Total Attendance Records</span>
+                  <strong>{{ teacherAttendance.length }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Present</span>
+                  <strong class="active-count">{{ teacherPresentCount }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Absent</span>
+                  <strong class="inactive-count">{{ teacherAbsentCount }}</strong>
+                </div>
+
+              </div>
+
+              @if (teacherAttendance.length > 0) {
+                <div class="activity-list">
+
+                  @for (attendance of teacherAttendance; track attendance.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ attendance.studentName }}</strong>
+                        <p>Date: {{ attendance.attendanceDate }}</p>
+                        <p>{{ attendance.remarks || 'No remarks' }}</p>
+                      </div>
+
+                      <span class="activity-status"
+                            [class.approved-status]="attendance.status === 'PRESENT'"
+                            [class.rejected-status]="attendance.status === 'ABSENT'">
+                        {{ attendance.status }}
+                      </span>
+
+                    </div>
+                  }
+
+                </div>
+              } @else {
+                <p class="empty-message">No attendance records available.</p>
+              }
+
+            }
+          </div>
+        }
+
+        <!-- ==================== LEAVE APPROVAL ==================== -->
+        @if (activeSection === 'leaves') {
+          <div class="dashboard-card">
+            <h3>Leave Approval</h3>
+
+            @if (teacherActionMessage) {
+              <p class="success-message">{{ teacherActionMessage }}</p>
+            }
+
+            @if (teacherActionError) {
+              <p class="error-message">{{ teacherActionError }}</p>
+            }
+
+            @if (teacherLeavesLoading) {
+              <p class="loading-message">Loading leave requests...</p>
+            }
+
+            @if (teacherLeavesError) {
+              <p class="error-message">{{ teacherLeavesError }}</p>
+            }
+
+            @if (!teacherLeavesLoading && !teacherLeavesError) {
+
+              <div class="student-statistics">
+
+                <div class="student-stat-item">
+                  <span>Total Requests</span>
+                  <strong>{{ teacherLeaves.length }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Pending</span>
+                  <strong class="inactive-count">{{ teacherPendingLeaves.length }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Approved</span>
+                  <strong class="active-count">{{ teacherApprovedLeaves.length }}</strong>
+                </div>
+
+                <div class="student-stat-item">
+                  <span>Rejected</span>
+                  <strong class="inactive-count">{{ teacherRejectedLeaves.length }}</strong>
+                </div>
+
+              </div>
+
+              @if (teacherLeaves.length > 0) {
+                <div class="activity-list">
+
+                  @for (leave of teacherLeaves; track leave.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ leave.studentName }}</strong>
+                        <p>Leave Type: {{ leave.leaveType }}</p>
+                        <p>Reason: {{ leave.reason }}</p>
+                        <p>From {{ leave.startDate }} to {{ leave.endDate }}</p>
+
+                        @if (leave.approvedByName) {
+                          <p>Action By: {{ leave.approvedByName }}</p>
+                        }
+
+                        @if (leave.rejectionReason) {
+                          <p>Rejection Reason: {{ leave.rejectionReason }}</p>
+                        }
+                      </div>
+
+                      <div>
+                        <span class="activity-status"
+                              [class.pending-status]="leave.status === 'PENDING'"
+                              [class.approved-status]="leave.status === 'APPROVED'"
+                              [class.rejected-status]="leave.status === 'REJECTED'">
+                          {{ leave.status }}
+                        </span>
+
+                        @if (leave.status === 'PENDING') {
+                          <div class="form-group">
+                            <button type="button"
+                                    class="submit-button"
+                                    (click)="approveTeacherLeave(leave.id)">
+                              Approve
+                            </button>
+
+                            <input #rejectionReason
+                                   type="text"
+                                   placeholder="Enter rejection reason">
+
+                            <button type="button"
+                                    class="submit-button"
+                                    (click)="rejectTeacherLeave(leave.id, rejectionReason.value)">
+                              Reject
+                            </button>
+                          </div>
+                        }
+                      </div>
+
+                    </div>
+                  }
+
+                </div>
+              } @else {
+                <p class="empty-message">No leave requests available.</p>
+              }
+
+            }
+          </div>
+        }
+
+        <!-- ==================== REPORTS MANAGEMENT ==================== -->
+        @if (activeSection === 'reports') {
+          <div class="dashboard-card">
+            <h3>Reports Management</h3>
+
+            @if (teacherReportsLoading) {
+              <p class="loading-message">Loading academic reports...</p>
+            }
+
+            @if (teacherReportsError) {
+              <p class="error-message">{{ teacherReportsError }}</p>
+            }
+
+            @if (!teacherReportsLoading && !teacherReportsError) {
+
+              <div class="student-statistics">
+                <div class="student-stat-item">
+                  <span>Total Academic Reports</span>
+                  <strong>{{ teacherReports.length }}</strong>
+                </div>
+              </div>
+
+              @if (teacherReports.length > 0) {
+
+                <div class="activity-list">
+
+                  @for (report of teacherReports; track report.id) {
+                    <div class="activity-item">
+
+                      <div class="activity-details">
+                        <strong>{{ report.examName }}</strong>
+                        <p>Student: {{ report.studentName }}</p>
+                        <p>Academic Year: {{ report.academicYear }}</p>
+                        <p>
+                          Marks: {{ report.obtainedMarks }} / {{ report.totalMarks }}
+                        </p>
+                        <p>Grade: {{ report.grade }}</p>
+                        <small>{{ report.remarks || 'No remarks' }}</small>
+                      </div>
+
+                    </div>
+                  }
+
+                </div>
+
+              } @else {
+                <p class="empty-message">No academic reports available.</p>
+              }
+
+            }
+          </div>
+        }
+
+      }
+
+    </section>
+
+  </main>
+
+</div>

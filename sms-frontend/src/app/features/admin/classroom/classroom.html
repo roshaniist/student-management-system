@@ -1,0 +1,286 @@
+
+<div class="classrooms-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>Classrooms Management</h1>
+      <p>Manage school classrooms and academic sections.</p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        class="btn-primary"
+        type="button"
+        (click)="openCreateForm()">
+        + Add Classroom
+      </button>
+
+      <a class="btn-dashboard" routerLink="/admin/dashboard">
+        ← Go to Dashboard
+      </a>
+    </div>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-message" *ngIf="loading">
+    Loading classrooms...
+  </div>
+
+  <!-- CLASSROOMS TABLE -->
+  <div class="content-card" *ngIf="!showForm && !showDetails && !loading">
+
+    <div class="card-header">
+      <h2>All Classrooms</h2>
+      <span>Total: {{ classrooms.length }}</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>CLASS NAME</th>
+            <th>SECTION</th>
+            <th>ACADEMIC YEAR</th>
+            <th>CAPACITY</th>
+            <th>STUDENT COUNT</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let classroom of classrooms">
+
+            <td>{{ classroom.id }}</td>
+
+            <td>{{ classroom.className }}</td>
+
+            <td>{{ classroom.section }}</td>
+
+            <td>{{ classroom.academicYear }}</td>
+
+            <td>{{ classroom.capacity }}</td>
+
+            <!-- STUDENT COUNT -->
+            <td>
+              <span class="student-count">
+                {{ studentCounts[classroom.id] || 0 }}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="classroom.active ? 'active' : 'inactive'">
+                {{ classroom.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="btn-view"
+                  type="button"
+                  (click)="viewClassRoom(classroom)">
+                  View
+                </button>
+
+                <button
+                  class="btn-edit"
+                  type="button"
+                  (click)="openEditForm(classroom)">
+                  Edit
+                </button>
+
+                <button
+                  *ngIf="classroom.active"
+                  class="btn-deactivate"
+                  type="button"
+                  (click)="deactivateClassRoom(classroom)">
+                  Deactivate
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="classrooms.length === 0">
+            <td colspan="8" class="empty-message">
+              No classrooms found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT CLASSROOM FORM -->
+  <div class="content-card form-card" *ngIf="showForm">
+
+    <div class="card-header">
+      <h2>{{ isEditMode ? 'Edit Classroom' : 'Add New Classroom' }}</h2>
+    </div>
+
+    <form
+      #classRoomNgForm="ngForm"
+      (ngSubmit)="isEditMode ? updateClassRoom() : createClassRoom()">
+
+      <h3>Classroom Information</h3>
+
+      <div class="form-grid">
+
+        <!-- CLASS NAME -->
+        <div class="form-group">
+          <label for="className">Class Name *</label>
+          <input
+            id="className"
+            type="text"
+            name="className"
+            [(ngModel)]="classroomForm.className"
+            placeholder="Example: Class 10"
+            required
+            maxlength="50">
+        </div>
+
+        <!-- SECTION -->
+        <div class="form-group">
+          <label for="section">Section *</label>
+          <input
+            id="section"
+            type="text"
+            name="section"
+            [(ngModel)]="classroomForm.section"
+            placeholder="Example: A"
+            required
+            maxlength="20">
+        </div>
+
+        <!-- ACADEMIC YEAR -->
+        <div class="form-group">
+          <label for="academicYear">Academic Year *</label>
+          <input
+            id="academicYear"
+            type="text"
+            name="academicYear"
+            [(ngModel)]="classroomForm.academicYear"
+            placeholder="Example: 2026-2027"
+            required
+            maxlength="20">
+        </div>
+
+        <!-- CAPACITY -->
+        <div class="form-group">
+          <label for="capacity">Classroom Capacity *</label>
+          <input
+            id="capacity"
+            type="number"
+            name="capacity"
+            [(ngModel)]="classroomForm.capacity"
+            placeholder="Enter classroom capacity"
+            required
+            min="1">
+        </div>
+
+      </div>
+
+      <!-- FORM ACTIONS -->
+      <div class="form-actions">
+
+        <button
+          class="btn-primary"
+          type="submit"
+          [disabled]="classRoomNgForm.invalid || saving">
+          {{ saving ? 'Saving...' : (isEditMode ? 'Update Classroom' : 'Create Classroom') }}
+        </button>
+
+        <button
+          class="btn-cancel"
+          type="button"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+  </div>
+
+  <!-- CLASSROOM DETAILS -->
+  <div class="content-card details-card" *ngIf="showDetails && selectedClassRoom">
+
+    <div class="card-header">
+      <h2>Classroom Details</h2>
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <label>Classroom ID</label>
+        <p>{{ selectedClassRoom.id }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Class Name</label>
+        <p>{{ selectedClassRoom.className }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Section</label>
+        <p>{{ selectedClassRoom.section }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Academic Year</label>
+        <p>{{ selectedClassRoom.academicYear }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Capacity</label>
+        <p>{{ selectedClassRoom.capacity }}</p>
+      </div>
+
+      <!-- STUDENT COUNT -->
+      <div class="detail-item">
+        <label>Total Active Students</label>
+        <p>{{ studentCounts[selectedClassRoom.id] || 0 }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Status</label>
+        <p>
+          <span
+            class="status-badge"
+            [ngClass]="selectedClassRoom.active ? 'active' : 'inactive'">
+            {{ selectedClassRoom.active ? 'Active' : 'Inactive' }}
+          </span>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button
+        class="btn-cancel"
+        type="button"
+        (click)="closeDetails()">
+        Back to Classrooms
+      </button>
+    </div>
+
+  </div>
+
+</div>

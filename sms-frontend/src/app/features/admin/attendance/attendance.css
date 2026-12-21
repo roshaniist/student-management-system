@@ -1,0 +1,492 @@
+
+/* ==================== MAIN CONTAINER ==================== */
+
+.attendance-container {
+  padding: 25px;
+  background-color: #f5f7fb;
+  min-height: 100vh;
+  color: #263445;
+}
+
+/* ==================== PAGE HEADER ==================== */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.page-header h2 {
+  color: #172b4d;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.page-header p {
+  color: #7b8798;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Header Buttons Layout */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* ==================== BUTTONS ==================== */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mark Attendance Button */
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+/* Go To Dashboard Button */
+
+.btn-dashboard {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 30px;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.20);
+  transition: all 0.3s ease;
+}
+
+.btn-dashboard:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.30);
+}
+
+/* Secondary Button */
+
+.btn-secondary {
+  background-color: #e8edf5;
+  color: #334155;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background-color: #dce3ed;
+}
+
+/* Danger Button */
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+/* Close Button */
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 25px;
+  line-height: 1;
+  padding: 2px 7px;
+}
+
+.btn-close:hover {
+  color: #dc2626;
+}
+
+/* ==================== ALERT MESSAGES ==================== */
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.alert-success {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ==================== FORM AND DETAILS CARDS ==================== */
+
+.form-card,
+.details-card,
+.table-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.card-header,
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.card-header h3,
+.table-header h3 {
+  color: #172b4d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.table-header p {
+  color: #7b8798;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+/* ==================== FORM GRID ==================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label,
+.filter-group label,
+.detail-item label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.filter-group input,
+.filter-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.validation-error {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ==================== DETAILS ==================== */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.detail-item label {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.detail-item p {
+  color: #263445;
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==================== FILTER SECTION ==================== */
+
+.filter-section {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-button button {
+  white-space: nowrap;
+}
+
+/* ==================== TABLE ==================== */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+thead {
+  background-color: #f1f5f9;
+}
+
+th {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  padding: 15px 13px;
+  white-space: nowrap;
+  letter-spacing: 0.4px;
+}
+
+td {
+  color: #475569;
+  font-size: 13px;
+  padding: 15px 13px;
+  border-bottom: 1px solid #edf0f4;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.student-name {
+  color: #172b4d;
+  font-weight: 600;
+}
+
+.empty-message,
+.loading-message {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px;
+  font-size: 14px;
+}
+
+/* ==================== STATUS BADGES ==================== */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-badge.present {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.absent {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* ==================== ACTION BUTTONS ==================== */
+
+.action-buttons {
+  white-space: nowrap;
+}
+
+.action-buttons button {
+  border: none;
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin-right: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-view {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-view:hover {
+  background-color: #bae6fd;
+}
+
+.btn-edit {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.btn-edit:hover {
+  background-color: #fde68a;
+}
+
+.btn-delete {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-delete:hover {
+  background-color: #fecaca;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 1100px) {
+  .filter-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .attendance-container {
+    padding: 15px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header h2 {
+    font-size: 21px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .header-actions button {
+    flex: 1;
+  }
+
+  .btn-dashboard {
+    font-size: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+
+  .form-card,
+  .details-card,
+  .table-card {
+    padding: 16px;
+  }
+
+  .form-grid,
+  .details-grid,
+  .filter-section {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+}
+
+.btn-dashboard {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.btn-dashboard:hover {
+  background-color: #1d4ed8;
+}

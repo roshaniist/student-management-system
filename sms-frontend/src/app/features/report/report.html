@@ -1,0 +1,446 @@
+
+<div class="report-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h1>Reports</h1>
+      <p>Manage and view student examination reports</p>
+    </div>
+
+    <div class="header-actions">
+
+      <button
+        type="button"
+        class="dashboard-btn"
+        (click)="goToDashboard()">
+        ← Go to Dashboard
+      </button>
+
+      <button
+        type="button"
+        class="add-btn"
+        (click)="openAddForm()">
+        + Add Report
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div
+    class="alert success-alert"
+    *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div
+    class="alert error-alert"
+    *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- REPORT LIST -->
+  <div
+    class="report-container"
+    *ngIf="!showAddForm && !showEditForm && !showViewReport">
+
+    <!-- FILTERS -->
+    <div class="filter-section">
+
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search by student name, exam or grade..."
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()">
+      </div>
+
+      <div class="filter-box">
+        <select
+          [(ngModel)]="selectedAcademicYear"
+          (change)="applyFilters()">
+
+          <option value="">All Academic Years</option>
+
+          <option
+            *ngFor="let year of getAcademicYears()"
+            [value]="year">
+            {{ year }}
+          </option>
+
+        </select>
+      </div>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-message" *ngIf="loading">
+      Loading reports...
+    </div>
+
+    <!-- REPORT TABLE -->
+    <div class="table-wrapper" *ngIf="!loading">
+
+      <table class="report-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Exam Name</th>
+            <th>Student Name</th>
+            <th>Academic Year</th>
+            <th>Total Marks</th>
+            <th>Obtained Marks</th>
+            <th>Grade</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let report of filteredReports; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td>{{ report.examName }}</td>
+
+            <td>{{ report.studentName }}</td>
+
+            <td>{{ report.academicYear }}</td>
+
+            <td>{{ report.totalMarks }}</td>
+
+            <td>{{ report.obtainedMarks }}</td>
+
+            <td>
+              <span class="grade-badge">
+                {{ report.grade }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  type="button"
+                  class="view-btn"
+                  (click)="viewReport(report)">
+                  View
+                </button>
+
+                <button
+                  type="button"
+                  class="edit-btn"
+                  (click)="editReport(report)">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-btn"
+                  (click)="deleteReport(report)">
+                  Delete
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredReports.length === 0">
+
+            <td colspan="8" class="empty-message">
+              No reports found.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer" *ngIf="!loading">
+      Showing {{ filteredReports.length }} of {{ reports.length }} reports
+    </div>
+
+  </div>
+
+  <!-- ADD REPORT FORM -->
+  <div class="form-container" *ngIf="showAddForm">
+
+    <h2>Add New Report</h2>
+
+    <form (ngSubmit)="createReport()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Exam Name *</label>
+          <input
+            type="text"
+            name="examName"
+            [(ngModel)]="newReport.examName"
+            placeholder="Enter exam name"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Academic Year *</label>
+          <input
+            type="text"
+            name="academicYear"
+            [(ngModel)]="newReport.academicYear"
+            placeholder="2026-2027"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Student ID *</label>
+          <input
+            type="number"
+            name="studentId"
+            [(ngModel)]="newReport.studentId"
+            min="1"
+            placeholder="Enter student ID"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Total Marks *</label>
+          <input
+            type="number"
+            name="totalMarks"
+            [(ngModel)]="newReport.totalMarks"
+            min="1"
+            placeholder="Enter total marks"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Obtained Marks *</label>
+          <input
+            type="number"
+            name="obtainedMarks"
+            [(ngModel)]="newReport.obtainedMarks"
+            min="0"
+            [max]="newReport.totalMarks"
+            placeholder="Enter obtained marks"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Grade *</label>
+          <input
+            type="text"
+            name="grade"
+            [(ngModel)]="newReport.grade"
+            placeholder="Enter grade"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Remarks</label>
+          <textarea
+            name="remarks"
+            [(ngModel)]="newReport.remarks"
+            rows="3"
+            placeholder="Enter remarks">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeForms()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save Report' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- EDIT REPORT FORM -->
+  <div class="form-container" *ngIf="showEditForm">
+
+    <h2>Update Report</h2>
+
+    <form (ngSubmit)="updateReport()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Exam Name *</label>
+          <input
+            type="text"
+            name="editExamName"
+            [(ngModel)]="editingReport.examName"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Academic Year *</label>
+          <input
+            type="text"
+            name="editAcademicYear"
+            [(ngModel)]="editingReport.academicYear"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Student ID *</label>
+          <input
+            type="number"
+            name="editStudentId"
+            [(ngModel)]="editingReport.studentId"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Total Marks *</label>
+          <input
+            type="number"
+            name="editTotalMarks"
+            [(ngModel)]="editingReport.totalMarks"
+            min="1"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Obtained Marks *</label>
+          <input
+            type="number"
+            name="editObtainedMarks"
+            [(ngModel)]="editingReport.obtainedMarks"
+            min="0"
+            [max]="editingReport.totalMarks"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Grade *</label>
+          <input
+            type="text"
+            name="editGrade"
+            [(ngModel)]="editingReport.grade"
+            required>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Remarks</label>
+          <textarea
+            name="editRemarks"
+            [(ngModel)]="editingReport.remarks"
+            rows="3">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="closeForms()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="saving">
+          {{ saving ? 'Updating...' : 'Update Report' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- VIEW REPORT DETAILS -->
+  <div class="details-container" *ngIf="showViewReport && selectedReport">
+
+    <div class="details-header">
+      <h2>Report Details</h2>
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="closeForms()">
+        Close
+      </button>
+    </div>
+
+    <div class="details-grid">
+
+      <div class="detail-item">
+        <label>Report ID</label>
+        <p>{{ selectedReport.id }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Exam Name</label>
+        <p>{{ selectedReport.examName }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Student Name</label>
+        <p>{{ selectedReport.studentName }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Student ID</label>
+        <p>{{ selectedReport.studentId }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Academic Year</label>
+        <p>{{ selectedReport.academicYear }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Total Marks</label>
+        <p>{{ selectedReport.totalMarks }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Obtained Marks</label>
+        <p>{{ selectedReport.obtainedMarks }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Grade</label>
+        <p>{{ selectedReport.grade }}</p>
+      </div>
+
+      <div class="detail-item full-width">
+        <label>Remarks</label>
+        <p>{{ selectedReport.remarks || 'No remarks available' }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

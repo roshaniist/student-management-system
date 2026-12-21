@@ -1,0 +1,1567 @@
+
+/* =========================================
+   1. GLOBAL & MAIN LAYOUT
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #f3f6fc;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172b4d;
+}
+
+
+/* =========================================
+   2. SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 25px 15px 15px;
+  background: linear-gradient(180deg, #102344 0%, #0b1d38 100%);
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+}
+
+/* Brand */
+
+.brand {
+  margin-bottom: 35px;
+  padding-left: 10px;
+  flex-shrink: 0;
+}
+
+.brand h2 {
+  font-size: 26px;
+  margin: 0 0 5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand p {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Main Menu Heading */
+
+.sidebar-heading {
+  padding: 5px 12px 15px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  flex-shrink: 0;
+}
+
+/* Sidebar Navigation */
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 15px;
+}
+
+/* Sidebar Scrollbar */
+
+.sidebar-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+  background-color: #475569;
+  border-radius: 10px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* All Sidebar Menu Items */
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 15px;
+
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  color: #cbd5e1;
+  text-decoration: none;
+  text-align: left;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  flex-shrink: 0;
+}
+
+.menu-item span {
+  width: 22px;
+  min-width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* Hover */
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+/* Active Menu */
+
+.menu-item.active {
+  background: linear-gradient(90deg, #1765df, #2478ef);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(23, 101, 223, 0.22);
+}
+
+/* Keyboard Focus */
+
+.menu-item:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   3. SIDEBAR USER PROFILE
+========================================= */
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 86px;
+  padding: 12px;
+  margin-top: auto;
+  flex-shrink: 0;
+
+  background-color: #1b3152;
+  border: 1px solid #334967;
+  border-radius: 10px;
+}
+
+/* Profile Avatar */
+
+.sidebar-profile .profile-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background-color: #1765df;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Online Indicator */
+
+.sidebar-profile .online-indicator {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #1b3152;
+  border-radius: 50%;
+  background-color: #22c55e;
+}
+
+/* Profile Details */
+
+.sidebar-profile .profile-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.sidebar-profile .profile-details strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-profile .profile-details small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #f3f6fc;
+}
+
+/* Main Content Scrollbar */
+
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+
+
+/* =========================================
+   5. HEADER
+========================================= */
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 30px;
+
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-header h1 {
+  margin: 0 0 8px;
+  color: #142b4d;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.top-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   6. USER DROPDOWN
+========================================= */
+
+.admin-dropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.admin-dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background-color: #f1f5f9;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease;
+}
+
+.admin-dropdown summary:hover {
+  background-color: #eaf1fb;
+}
+
+.admin-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1765df;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.admin-dropdown strong,
+.admin-dropdown small {
+  display: block;
+}
+
+.admin-dropdown strong {
+  color: #172b4d;
+  font-size: 14px;
+}
+
+.admin-dropdown small {
+  color: #64748b;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+/* Dropdown Arrow */
+
+.dropdown-arrow {
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.admin-dropdown[open] .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 160px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  padding: 6px;
+  z-index: 10;
+}
+
+/* Logout Button */
+
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #dc2626;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-menu button:hover {
+  background-color: #fee2e2;
+}
+
+.dropdown-menu button:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   7. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-content {
+  padding: 30px;
+}
+
+/* Loading Message */
+
+.loading-message {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* Error Message */
+
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   8. SUMMARY CARDS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+}
+
+.stat-card h2 {
+  color: #1765df;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.stat-card p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   9. OVERVIEW & DASHBOARD CARDS
+========================================= */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.dashboard-card {
+  background-color: #ffffff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+}
+
+.dashboard-card h3 {
+  margin: 0 0 20px;
+  color: #172b4d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dashboard-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   10. STUDENT STATISTICS
+========================================= */
+
+.student-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.student-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.student-stat-item:hover {
+  background-color: #f4f8ff;
+  border-color: #cbdcf5;
+}
+
+.student-stat-item span {
+  color: #475569;
+  font-size: 14px;
+}
+
+.student-stat-item strong {
+  color: #1765df;
+  font-size: 18px;
+}
+
+.student-stat-item .active-count {
+  color: #16a34a;
+}
+
+.student-stat-item .inactive-count {
+  color: #dc2626;
+}
+
+
+/* =========================================
+   11. CHILD DETAILS & VIEW DETAILS BUTTON
+========================================= */
+
+/* Child information layout */
+
+.student-stat-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-stat-item > div strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.student-stat-item > div p {
+  margin: 3px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Child status */
+
+.student-stat-item > div strong.active-count,
+.student-stat-item > div strong.inactive-count {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.student-stat-item > div strong.active-count {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.student-stat-item > div strong.inactive-count {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* View Details Button */
+
+.student-stat-item button {
+  flex-shrink: 0;
+  padding: 10px 17px;
+  border: 1px solid #1765df;
+  border-radius: 7px;
+  background-color: #1765df;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-stat-item button:hover {
+  background-color: #1254bd;
+  box-shadow: 0 3px 9px rgba(23, 101, 223, 0.2);
+}
+
+.student-stat-item button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   12. ACADEMIC REPORT CHILD SELECTOR
+========================================= */
+
+.dashboard-card .student-statistics > button.menu-item {
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 12px 15px;
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dashboard-card .student-statistics > button.menu-item:hover {
+  background-color: #eff6ff;
+  color: #1765df;
+  border-color: #bfdbfe;
+}
+
+.dashboard-card .student-statistics > button.menu-item.active {
+  background-color: #1765df;
+  color: #ffffff;
+  border-color: #1765df;
+}
+
+
+/* =========================================
+   13. LEAVE REQUESTS OVERVIEW
+========================================= */
+
+.leave-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.leave-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.leave-stat-item span {
+  color: #475569;
+  font-size: 14px;
+}
+
+.leave-stat-item strong {
+  color: #1765df;
+  font-size: 20px;
+}
+
+.leave-stat-item .pending-count {
+  color: #d97706;
+}
+
+.leave-stat-item .approved-count {
+  color: #16a34a;
+}
+
+.leave-stat-item .rejected-count {
+  color: #dc2626;
+}
+
+
+/* =========================================
+   14. RECENT ACTIVITY
+========================================= */
+
+.recent-activity {
+  margin-bottom: 25px;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.activity-details {
+  min-width: 0;
+}
+
+.activity-details strong {
+  display: block;
+  color: #172b4d;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.activity-details p {
+  margin: 0 0 5px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.activity-details small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.activity-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.activity-status.pending-status {
+  color: #b45309;
+  background-color: #fef3c7;
+}
+
+.activity-status.approved-status {
+  color: #15803d;
+  background-color: #dcfce7;
+}
+
+.activity-status.rejected-status {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 25px 20px;
+  color: #64748b;
+  font-size: 14px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .admin-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
+    overflow: visible;
+  }
+
+  .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: none;
+    overflow: visible;
+  }
+
+  .sidebar-profile {
+    margin-top: 20px;
+  }
+
+  .main-content {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .top-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .top-header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-content {
+    padding: 15px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .student-stat-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .student-stat-item button {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================
+   ACADEMIC REPORTS - ENTERPRISE UI
+========================================= */
+
+/* Main Academic Reports Card */
+
+#child-reports {
+  padding: 28px;
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+#child-reports h3 {
+  color: #172b4d;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+/* Select Child Buttons */
+
+#child-reports .student-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#child-reports .student-statistics > button.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#child-reports .student-statistics > button.menu-item:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1765df;
+}
+
+#child-reports .student-statistics > button.menu-item.active {
+  background: #eff6ff;
+  border: 1px solid #1765df;
+  color: #1765df;
+  box-shadow: 0 2px 7px rgba(23, 101, 223, 0.08);
+}
+
+/* Reports Heading */
+
+#child-reports .reports-heading {
+  margin-top: 28px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+#child-reports .reports-heading h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* Report Cards */
+
+#child-reports .activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#child-reports .activity-item {
+  display: block;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  transition: all 0.2s ease;
+}
+
+#child-reports .activity-item:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Exam Name */
+
+#child-reports .activity-details strong {
+  color: #172b4d;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Report Information */
+
+#child-reports .activity-details p {
+  margin: 8px 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Remarks */
+
+#child-reports .activity-details small {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Empty Reports Message */
+
+#child-reports .empty-message {
+  padding: 35px 20px;
+  margin-top: 15px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Loading and Error */
+
+#child-reports .loading-message,
+#child-reports .error-message {
+  margin-top: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  #child-reports .activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #child-reports {
+    padding: 18px;
+  }
+
+  #child-reports h3 {
+    font-size: 18px;
+  }
+
+  #child-reports .activity-item {
+    padding: 16px;
+  }
+}
+
+
+/* ==================== STUDENT LEAVE FORM ==================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.submit-button {
+  padding: 12px 20px;
+  background: #1765df;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #15803d;
+  margin: 12px 0;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== STUDENT LEAVE FORM ==================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.submit-button {
+  padding: 12px 20px;
+  background: #1765df;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success-message {
+  color: #15803d;
+  margin: 12px 0;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   TEACHER DASHBOARD - COMMON UI
+========================================= */
+
+.teacher-section {
+  width: 100%;
+}
+
+.teacher-section .dashboard-card {
+  overflow: hidden;
+}
+
+.teacher-section .section-description {
+  color: #64748b;
+  font-size: 14px;
+  margin: -10px 0 20px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   TEACHER FORMS
+========================================= */
+
+.teacher-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.teacher-form .form-grid {
+  margin: 0;
+}
+
+.teacher-form .form-group label {
+  font-size: 13px;
+}
+
+.teacher-form input,
+.teacher-form select,
+.teacher-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172b4d;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-form input:focus,
+.teacher-form select:focus,
+.teacher-form textarea:focus {
+  border-color: #1765df;
+  box-shadow: 0 0 0 3px rgba(23, 101, 223, 0.10);
+}
+
+.teacher-form input:disabled,
+.teacher-form select:disabled,
+.teacher-form textarea:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.teacher-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* =========================================
+   TEACHER TABLES
+========================================= */
+
+.teacher-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.teacher-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.teacher-table thead {
+  background: #f1f5f9;
+}
+
+.teacher-table th {
+  padding: 15px 16px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.teacher-table td {
+  padding: 15px 16px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #edf1f5;
+  vertical-align: middle;
+}
+
+.teacher-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.teacher-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================================
+   TEACHER ACTION BUTTONS
+========================================= */
+
+.teacher-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.teacher-actions button,
+.teacher-button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.teacher-actions button:hover,
+.teacher-button:hover {
+  transform: translateY(-1px);
+}
+
+.teacher-button-primary {
+  background: #1765df;
+  color: #ffffff;
+}
+
+.teacher-button-primary:hover {
+  background: #1254bd;
+}
+
+.teacher-button-edit {
+  background: #eff6ff;
+  color: #1765df;
+}
+
+.teacher-button-edit:hover {
+  background: #dbeafe;
+}
+
+.teacher-button-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.teacher-button-danger:hover {
+  background: #fecaca;
+}
+
+.teacher-button-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.teacher-button-success:hover {
+  background: #bbf7d0;
+}
+
+.teacher-actions button:disabled,
+.teacher-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   TEACHER STATUS BADGES
+========================================= */
+
+.teacher-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.teacher-status.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.teacher-status.approved,
+.teacher-status.present {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.teacher-status.rejected,
+.teacher-status.absent {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* =========================================
+   TEACHER LEAVE APPROVAL
+========================================= */
+
+.teacher-leave-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.teacher-leave-card {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.teacher-leave-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+}
+
+.teacher-leave-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.teacher-leave-header h4 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 16px;
+}
+
+.teacher-leave-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.teacher-leave-details p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.teacher-leave-details strong {
+  color: #172b4d;
+}
+
+.teacher-rejection-form {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.teacher-rejection-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.teacher-rejection-form textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.teacher-rejection-form textarea:focus {
+  outline: none;
+  border-color: #1765df;
+  box-shadow: 0 0 0 3px rgba(23, 101, 223, 0.10);
+}
+
+/* =========================================
+   TEACHER EMPTY / LOADING / ERROR STATES
+========================================= */
+
+.teacher-empty-message {
+  padding: 30px 20px;
+  margin-top: 15px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
+}
+
+.teacher-success-message {
+  padding: 12px 15px;
+  margin: 15px 0;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #15803d;
+  font-size: 13px;
+}
+
+/* =========================================
+   TEACHER RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .teacher-leave-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .teacher-section .dashboard-card {
+    padding: 18px;
+  }
+
+  .teacher-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-leave-card {
+    padding: 16px;
+  }
+
+  .teacher-leave-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .teacher-actions {
+    width: 100%;
+  }
+
+  .teacher-actions button {
+    flex: 1;
+  }
+}

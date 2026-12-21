@@ -1,0 +1,43 @@
+
+# ==============================
+# JAVA / SPRING BOOT / MAVEN
+# ==============================
+
+**/target/
+*.class
+*.jar
+*.war
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# ==============================
+# ANGULAR / NODE
+# ==============================
+
+**/node_modules/
+**/dist/
+**/.angular/
+npm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# ENVIRONMENT / SECRETS
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# Ignore backend database configuration containing credentials
+**/src/main/resources/application.properties
+
+# ==============================
+# OPERATING SYSTEM
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini

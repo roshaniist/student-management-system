@@ -1,0 +1,317 @@
+
+<div class="leave-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h1>Leave Management</h1>
+      <p>Manage and review student leave requests</p>
+    </div>
+
+    <button class="btn-dashboard" (click)="goToDashboard()">
+      ← Go to Dashboard
+    </button>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- SEARCH AND FILTER -->
+  <div class="filter-section">
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search by student name..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <div class="filter-box">
+      <select [(ngModel)]="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="PENDING">Pending</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+    </div>
+
+    <button class="btn-reset" (click)="resetFilters()">
+      Reset
+    </button>
+
+    <button class="btn-refresh" (click)="loadLeaveRequests()">
+      Refresh
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-message" *ngIf="isLoading">
+    Loading leave requests...
+  </div>
+
+  <!-- LEAVE TABLE -->
+  <div class="table-container" *ngIf="!isLoading">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Leave Type</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let leave of filteredLeaveRequests">
+
+          <td>{{ leave.id }}</td>
+
+          <td>{{ leave.studentName }}</td>
+
+          <td>{{ leave.leaveType }}</td>
+
+          <td>{{ leave.startDate | date:'dd-MM-yyyy' }}</td>
+
+          <td>{{ leave.endDate | date:'dd-MM-yyyy' }}</td>
+
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'status-pending': leave.status === 'PENDING',
+                'status-approved': leave.status === 'APPROVED',
+                'status-rejected': leave.status === 'REJECTED'
+              }"
+            >
+              {{ leave.status }}
+            </span>
+          </td>
+
+          <td class="action-buttons">
+
+            <button
+              class="btn-view"
+              (click)="viewLeave(leave)"
+            >
+              View
+            </button>
+
+            <ng-container *ngIf="leave.status === 'PENDING'">
+
+              <button
+                class="btn-approve"
+                [disabled]="isSaving"
+                (click)="approveLeave(leave.id)"
+              >
+                Approve
+              </button>
+
+              <button
+                class="btn-reject"
+                [disabled]="isSaving"
+                (click)="openRejectForm(leave)"
+              >
+                Reject
+              </button>
+
+            </ng-container>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredLeaveRequests.length === 0">
+          <td colspan="7" class="no-data">
+            No leave requests found.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- LEAVE DETAILS -->
+  <div class="modal-overlay" *ngIf="isDetailsVisible && selectedLeave">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2>Leave Request Details</h2>
+
+        <button class="btn-close" (click)="closeDetails()">
+          &times;
+        </button>
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <label>Leave ID</label>
+          <p>{{ selectedLeave.id }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Student Name</label>
+          <p>{{ selectedLeave.studentName }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Student ID</label>
+          <p>{{ selectedLeave.studentId }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Leave Type</label>
+          <p>{{ selectedLeave.leaveType }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Start Date</label>
+          <p>{{ selectedLeave.startDate | date:'dd-MM-yyyy' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>End Date</label>
+          <p>{{ selectedLeave.endDate | date:'dd-MM-yyyy' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Status</label>
+          <p>{{ selectedLeave.status }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Approved / Rejected By</label>
+          <p>{{ selectedLeave.approvedByName || 'Not decided yet' }}</p>
+        </div>
+
+        <div class="detail-item">
+          <label>Action Date</label>
+          <p>
+            {{ selectedLeave.actionDate
+              ? (selectedLeave.actionDate | date:'dd-MM-yyyy HH:mm')
+              : 'Not decided yet' }}
+          </p>
+        </div>
+
+        <div class="detail-item full-width">
+          <label>Reason</label>
+          <p>{{ selectedLeave.reason }}</p>
+        </div>
+
+        <div
+          class="detail-item full-width"
+          *ngIf="selectedLeave.status === 'REJECTED'"
+        >
+          <label>Rejection Reason</label>
+          <p>{{ selectedLeave.rejectionReason || 'Not provided' }}</p>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="btn-approve"
+          *ngIf="selectedLeave.status === 'PENDING'"
+          [disabled]="isSaving"
+          (click)="approveLeave(selectedLeave.id)"
+        >
+          Approve
+        </button>
+
+        <button
+          class="btn-reject"
+          *ngIf="selectedLeave.status === 'PENDING'"
+          [disabled]="isSaving"
+          (click)="openRejectForm(selectedLeave)"
+        >
+          Reject
+        </button>
+
+        <button class="btn-cancel" (click)="closeDetails()">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REJECTION FORM -->
+  <div class="modal-overlay" *ngIf="isRejectFormVisible && selectedLeave">
+
+    <div class="modal-content reject-modal">
+
+      <div class="modal-header">
+        <h2>Reject Leave Request</h2>
+
+        <button class="btn-close" (click)="cancelReject()">
+          &times;
+        </button>
+      </div>
+
+      <div class="reject-info">
+        <p>
+          <strong>Student:</strong>
+          {{ selectedLeave.studentName }}
+        </p>
+
+        <p>
+          <strong>Leave Type:</strong>
+          {{ selectedLeave.leaveType }}
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="rejectionReason">
+          Rejection Reason <span class="required">*</span>
+        </label>
+
+        <textarea
+          id="rejectionReason"
+          rows="4"
+          placeholder="Enter the reason for rejecting this leave..."
+          [(ngModel)]="rejectionReason"
+        ></textarea>
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          class="btn-reject"
+          [disabled]="isSaving"
+          (click)="confirmReject()"
+        >
+          {{ isSaving ? 'Rejecting...' : 'Confirm Reject' }}
+        </button>
+
+        <button
+          class="btn-cancel"
+          [disabled]="isSaving"
+          (click)="cancelReject()"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
